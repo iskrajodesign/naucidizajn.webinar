@@ -1,0 +1,851 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI u 2027 · Nauči Dizajn webinar</title>
+<meta name="description" content="Besplatni Zoom webinar. Saznaj kako možeš da počneš da praviš sajtove uz pomoć AI alata, čak i bez prethodnog iskustva.">
+<link rel="icon" type="image/png" href="nauci-dizajn-znak.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,700..900&family=Instrument+Serif:ital@1&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --lime: #C6FF00;
+  --lime-deep: #A9DB00;
+  --ink: #141414;
+  --ink-2: #1B1B1B;
+  --black: #0E0E0E;
+  --cream: #F5F3EB;
+  --cream-2: #ECE9DD;
+  --paper: #FFFFFF;
+  --line: #E1DDCF;
+  --text: #161616;
+  --muted: #5C5A53;
+  --on-dark: #FFFFFF;
+  --on-dark-muted: #B4B4AE;
+  --green: #1F3D33;
+  --green-deep: #172E26;
+  --ph-dark: #2A2E2B;
+  --ph-line-dark: #4A504B;
+  --sans: "Onest", system-ui, sans-serif;
+  --display: "Archivo", "Onest", sans-serif;
+  --serif: "Instrument Serif", Georgia, serif;
+  --wrap: 1180px;
+  --gutter: 24px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--sans);
+  background: var(--cream);
+  color: var(--text);
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
+
+em.accent {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--lime);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 16px;
+  padding: 15px 24px;
+  border-radius: 6px;
+  border: 0;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn:hover { background: #D6FF3D; }
+.btn:focus-visible, input:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+.btn .arr { font-weight: 500; }
+
+/* Placeholder language: dashed outline + small label, so nothing reads as final */
+.ph-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: var(--lime);
+  color: var(--ink);
+}
+
+/* ---------- Top strip ---------- */
+.strip {
+  background: var(--lime);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  padding: 9px var(--gutter);
+}
+
+/* ---------- Hero ---------- */
+.hero { background: var(--ink); color: var(--on-dark); padding-bottom: 96px; }
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 24px;
+  padding-bottom: 24px;
+}
+.brand {
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--lime);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.brand img { width: 26px; height: auto; }
+.nav .btn { padding: 10px 16px; font-size: 14px; }
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.08fr .92fr;
+  gap: 56px;
+  align-items: center;
+  padding-top: 40px;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  border: 1px solid #3A3A3A;
+  border-radius: 999px;
+  padding: 7px 14px 7px 12px;
+}
+.badge::before {
+  content: "";
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--lime);
+}
+.hero h1 {
+  font-size: clamp(42px, 6vw, 76px);
+  line-height: 1.04;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  margin: 28px 0 28px;
+}
+.hero h1 em.accent { color: var(--lime); font-size: 1.08em; }
+.hero .sub {
+  font-size: clamp(20px, 2.1vw, 25px);
+  line-height: 1.35;
+  font-weight: 500;
+  max-width: 30ch;
+}
+.hero .lead {
+  margin-top: 14px;
+  color: var(--on-dark-muted);
+  max-width: 46ch;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 36px 0 36px;
+  border-top: 1px solid #2E2E2E;
+  border-bottom: 1px solid #2E2E2E;
+}
+.meta div { padding: 16px 32px 16px 0; }
+.meta div + div { padding-left: 32px; border-left: 1px solid #2E2E2E; }
+.meta small {
+  display: block;
+  font-size: 12px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--on-dark-muted);
+  margin-bottom: 4px;
+}
+.meta strong { font-weight: 600; color: var(--lime); font-size: 17px; }
+
+.photo-ph {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: 20px;
+  background: var(--ph-dark);
+  border: 1.5px dashed var(--ph-line-dark);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  text-align: center;
+  padding: 24px;
+  color: var(--on-dark);
+}
+.photo-ph svg { width: 56px; height: 56px; }
+.photo-ph p { font-size: 15px; font-weight: 500; }
+.photo-ph span.note { font-size: 13px; color: var(--on-dark-muted); max-width: 26ch; }
+.photo-ph .ph-tag { position: absolute; top: 16px; left: 16px; }
+
+/* ---------- Section 2: what you'll learn ---------- */
+.learn { padding: 110px 0 120px; }
+.learn h2, .community h2, .register h2 {
+  font-size: clamp(34px, 4.6vw, 58px);
+  line-height: 1.08;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  margin-top: 22px;
+  max-width: 18ch;
+}
+.learn h2 em.accent, .community h2 em.accent, .register h2 em.accent { font-size: 1.1em; }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 48px 32px;
+  margin-top: 64px;
+}
+.card { grid-column: span 2; display: flex; flex-direction: column; }
+.card:nth-child(4) { grid-column: 2 / 4; }
+.card:nth-child(5) { grid-column: 4 / 6; }
+
+.card-body {
+  background: var(--lime);
+  color: var(--ink);
+  border-radius: 28px 28px 0 0;
+  padding: 56px 32px 20px;
+  text-align: center;
+  flex: 1;
+}
+.card-body h3 { text-wrap: balance; font-size: 22px; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
+.card-body p { margin-top: 12px; font-size: 16.5px; line-height: 1.5; color: #2B3300; }
+.card-tip {
+  position: relative;
+  height: 140px;
+}
+.tip-shape { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.tip-shape path { fill: var(--lime-deep); }
+.card-logo {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  width: 92px; height: 92px;
+  border-radius: 50%;
+  background: var(--cream);
+  display: grid;
+  place-items: center;
+}
+.card-logo img { width: 46px; height: auto; }
+.card-body { position: relative; }
+.card-index {
+  position: absolute;
+  top: 18px; left: 18px;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--lime);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1;
+}
+.card.dark .card-index { background: var(--lime); color: var(--ink); }
+.card.dark .card-body { background: var(--green); color: var(--on-dark); }
+.card.dark .card-body p { color: #D3DDD8; }
+.card.dark .tip-shape path { fill: var(--green-deep); }
+
+.learn .cta-row { margin-top: 72px; display: flex; justify-content: center; }
+
+/* ---------- Section 3: community ---------- */
+.community { background: var(--cream-2); padding: 110px 0 120px; }
+.community .intro { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; }
+.feature {
+  margin-top: 56px;
+  background: var(--ink);
+  color: var(--on-dark);
+  border-radius: 16px;
+  padding: 28px 32px;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 32px;
+  align-items: center;
+}
+.feature .post-head b { color: var(--on-dark); }
+.timeline { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.timeline li { border-left: 1px solid #333; padding-left: 20px; }
+.timeline small { display: block; font-size: 13px; color: var(--on-dark-muted); letter-spacing: .04em; }
+.timeline span { display: block; font-size: 24px; font-weight: 600; letter-spacing: -0.01em; margin-top: 4px; }
+.timeline li:last-child span { color: var(--lime); }
+
+.posts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-top: 16px;
+}
+.post {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.post-head { display: flex; align-items: center; gap: 12px; }
+.post-head b { display: block; font-size: 15px; font-weight: 600; line-height: 1.25; }
+.avatar {
+  flex: 0 0 40px;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: var(--green);
+  color: var(--lime);
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  font-weight: 700;
+}
+.tag {
+  display: inline-block;
+  margin-top: 3px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.feature .tag { color: var(--on-dark-muted); }
+.post-title { font-size: 21px; font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; }
+.source { margin-top: 20px; font-size: 14px; color: var(--muted); }
+.community .cta-row { margin-top: 56px; }
+
+/* ---------- Section 4: Nikola ---------- */
+.nikola { background: var(--black); color: var(--on-dark); padding: 72px 0 96px; overflow: hidden; }
+.nikola .top { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.nikola .top .eyebrow { color: var(--on-dark-muted); }
+.chip {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  background: #2A2A2A;
+  border-radius: 4px;
+  padding: 7px 10px;
+}
+.big-name {
+  font-family: var(--display);
+  font-weight: 900;
+  font-stretch: 82%;
+  font-variation-settings: "wdth" 82;
+  text-transform: uppercase;
+  font-size: min(15.4vw, 196px);
+  line-height: .86;
+  letter-spacing: -0.035em;
+  margin-top: 0;
+}
+.big-name span { display: block; }
+.nikola-grid {
+  display: grid;
+  grid-template-columns: 600px 1fr;
+  gap: 64px;
+  margin-top: 56px;
+  align-items: start;
+}
+.role {
+  font-weight: 700;
+  font-size: 19px;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: .01em;
+  color: var(--lime);
+}
+.bio-ph {
+  border: 1.5px dashed var(--ph-line-dark);
+  border-radius: 12px;
+  padding: 24px;
+}
+.bio-ph p.label { margin-top: 12px; font-weight: 600; font-size: 18px; }
+.bio-ph p.desc { color: var(--on-dark-muted); font-size: 15px; margin-top: 4px; }
+.lines { margin-top: 24px; display: grid; gap: 12px; }
+.lines i { display: block; height: 12px; border-radius: 3px; background: #242624; }
+.lines i:nth-child(1) { width: 96%; }
+.lines i:nth-child(2) { width: 88%; }
+.lines i:nth-child(3) { width: 93%; }
+.lines i:nth-child(4) { width: 70%; }
+.lines i:nth-child(5) { width: 82%; }
+.nikola .btn { margin-top: 32px; }
+.bio { max-width: 58ch; }
+.bio p { font-size: 18px; line-height: 1.6; color: #D9D9D4; }
+.bio p + p { margin-top: 18px; }
+.bio .stat { color: var(--on-dark); }
+.bio .stat strong { color: var(--lime); font-weight: 600; }
+.role { margin-bottom: 28px; }
+.nikola-grid > div { padding-bottom: 72px; align-self: center; }
+.bio-photo { margin-left: -40px; margin-bottom: -200px; position: relative; z-index: 0; }
+.big-name { position: relative; z-index: 1; }
+.bio-photo img {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  object-position: 50% 0%;
+  filter: brightness(.95) contrast(1.06) saturate(.9);
+}
+.bio-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to right, #0E0E0E 0%, rgba(14,14,14,0) 16%, rgba(14,14,14,0) 84%, #0E0E0E 100%),
+    linear-gradient(to bottom, #0E0E0E 0%, rgba(14,14,14,0) 10%, rgba(14,14,14,0) 72%, #0E0E0E 100%),
+    radial-gradient(ellipse 70% 65% at 50% 40%, rgba(14,14,14,0) 55%, rgba(14,14,14,.35) 100%);
+}
+
+/* ---------- Section 5: register ---------- */
+.register { padding: 110px 0 120px; }
+.register-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: start;
+}
+.summary { margin-top: 36px; border-top: 1px solid var(--line); }
+.summary div { display: flex; gap: 24px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.summary small {
+  flex: 0 0 96px;
+  font-size: 12px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding-top: 3px;
+}
+.summary strong { font-weight: 600; }
+
+.form {
+  background: var(--ink);
+  color: var(--on-dark);
+  border-radius: 20px;
+  padding: 40px;
+}
+.form h3 { font-size: 26px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; }
+.form .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 28px; }
+.field { display: flex; flex-direction: column; gap: 8px; }
+.field + .field { margin-top: 0; }
+.form .full { margin-top: 16px; }
+label { font-size: 14px; font-weight: 500; color: var(--on-dark-muted); }
+input {
+  font: inherit;
+  font-size: 16px;
+  color: var(--on-dark);
+  background: #1F1F1F;
+  border: 1px solid #3A3A3A;
+  border-radius: 6px;
+  padding: 14px 14px;
+  width: 100%;
+}
+input:focus { border-color: var(--lime); outline: none; }
+.form .btn { width: 100%; justify-content: center; margin-top: 24px; font-size: 17px; padding: 17px 24px; }
+.form .privacy {
+  margin-top: 18px;
+  font-size: 13px;
+  color: var(--on-dark-muted);
+  border: 1px dashed #3A3A3A;
+  border-radius: 6px;
+  padding: 10px 12px;
+}
+.form .done { display: none; margin-top: 18px; font-weight: 600; color: var(--lime); }
+.form.sent .done { display: block; }
+
+/* ---------- Footer ---------- */
+footer { background: var(--ink); color: var(--on-dark-muted); font-size: 14px; padding: 28px 0; }
+footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+footer nav { display: flex; gap: 24px; }
+footer a { text-decoration: none; }
+footer a:hover { color: var(--on-dark); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1040px) {
+  .nikola-grid { grid-template-columns: 400px 1fr; }
+  .bio-photo { margin-left: 0; margin-bottom: -120px; }
+  .posts { grid-template-columns: repeat(3, 1fr); }
+  .feature { grid-template-columns: 1fr; gap: 20px; }
+}
+@media (max-width: 960px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 48px; padding-top: 24px; }
+  .hero .photo-ph { max-width: 520px; aspect-ratio: 5 / 4; }
+  .cards { grid-template-columns: repeat(2, 1fr); gap: 40px 24px; }
+  .card, .card:nth-child(4), .card:nth-child(5) { grid-column: span 1; }
+  .card:nth-child(5) { grid-column: 1 / -1; width: calc(50% - 12px); justify-self: center; }
+  .register-grid { grid-template-columns: 1fr; gap: 48px; }
+}
+@media (max-width: 720px) {
+  body { font-size: 16px; }
+  :root { --gutter: 16px; }
+  .strip { font-size: 13px; }
+  .nav .btn { display: none; }
+  .hero { padding-bottom: 72px; }
+  .hero h1 { margin: 22px 0 22px; }
+  .meta { flex-direction: column; }
+  .meta div { padding: 14px 0; }
+  .meta div + div { padding-left: 0; border-left: 0; border-top: 1px solid #2E2E2E; }
+  .hero .btn { width: 100%; justify-content: center; }
+  .hero .photo-ph { aspect-ratio: 4 / 5; }
+  .learn, .community, .register { padding: 80px 0 88px; }
+  .cards { grid-template-columns: 1fr; gap: 32px; margin-top: 48px; }
+  .card:nth-child(5) { width: 100%; }
+  .card-body { padding: 60px 24px 16px; }
+  .card-tip { height: 124px; }
+  .card-logo { width: 82px; height: 82px; bottom: 16px; }
+  .card-logo img { width: 40px; }
+  .learn .cta-row .btn, .community .cta-row .btn { width: 100%; justify-content: center; }
+  .posts { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .post { padding: 14px; gap: 14px; }
+  .post-title { font-size: 17px; }
+  .avatar { flex-basis: 32px; width: 32px; height: 32px; font-size: 12px; }
+  .post-head b { font-size: 13.5px; }
+  .feature { padding: 22px 20px; margin-top: 40px; }
+  .timeline { grid-template-columns: 1fr; gap: 14px; }
+  .timeline span { font-size: 20px; }
+  .nikola { padding: 56px 0 72px; }
+  .big-name { font-size: 17vw; margin-top: 0; }
+  .nikola-grid { grid-template-columns: 1fr; gap: 32px; margin-top: 40px; }
+  .bio-photo { margin: 0 calc(-1 * var(--gutter)) -40px; }
+  .nikola-grid > div:first-of-type { position: relative; z-index: 1; }
+  .nikola .btn { width: 100%; justify-content: center; }
+  .form { padding: 28px 20px; }
+  .form .row { grid-template-columns: 1fr; }
+}
+@media (max-width: 340px) {
+  .posts { grid-template-columns: 1fr; }
+}
+
+/* Hero photo: blends into the dark background through masks */
+.hero { position: relative; overflow: hidden; }
+.hero-grid { position: relative; z-index: 1; min-height: 640px; }
+.hero-photo {
+  position: absolute;
+  top: 0; bottom: 0; right: 0;
+  width: 52%;
+  max-width: 900px;
+  z-index: 0;
+  pointer-events: none;
+}
+.hero-photo img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: 60% 18%;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 42%, #000 90%, transparent 100%), linear-gradient(to top, transparent 0%, #000 34%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent 0%, #000 42%, #000 90%, transparent 100%), linear-gradient(to top, transparent 0%, #000 34%);
+  mask-composite: intersect;
+}
+/* Predlog 2: svetla pozadina, pa se slika zatamnjuje i utapa kroz vinjetu */
+.p2 .hero-photo img {
+  object-position: 50% 10%;
+  filter: brightness(1.02) contrast(1.03);
+  -webkit-mask-image: radial-gradient(ellipse 60% 72% at 56% 38%, #000 52%, transparent 100%);
+  mask-image: radial-gradient(ellipse 60% 72% at 56% 38%, #000 52%, transparent 100%);
+}
+@media (max-width: 960px) {
+  .hero-grid { min-height: 0; padding-top: 0; }
+  .hero-grid > div[aria-hidden] { display: none; }
+  .hero-photo {
+    position: relative;
+    width: auto;
+    height: 460px;
+    margin: 0 calc(-1 * var(--gutter)) -110px;
+  }
+  .hero-photo img {
+    object-position: 50% 15%;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 55%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 55%, transparent 100%);
+  }
+  .p2 .hero-photo img {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 20%, #000 50%, transparent 100%), linear-gradient(to right, transparent 0%, #000 22%, #000 78%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 20%, #000 50%, transparent 100%), linear-gradient(to right, transparent 0%, #000 22%, #000 78%, transparent 100%);
+    mask-composite: intersect;
+  }
+}
+</style>
+</head>
+<body class="p2">
+
+
+<!-- 1. HERO -->
+<header class="hero">
+  <div class="wrap">
+    <div class="nav">
+      <a class="brand" href="#"><img src="nauci-dizajn-znak-lime.png" alt="" width="26">Nauči Dizajn</a>
+    </div>
+
+    <figure class="hero-photo">
+      <img id="heroImg" src="slike/nikola-2.jpg" alt="Nikola Tripković">
+    </figure>
+
+    <div class="hero-grid">
+      <div>
+        <span class="badge">Besplatni Zoom webinar</span>
+        <h1>AI u 2027: Od početnika do <em class="accent">prvog klijenta</em></h1>
+        <p class="sub">Zanima te dizajn,<br>a želiš da zarađuješ uz&nbsp;AI?</p>
+        <p class="lead">Saznaj kako možeš da počneš da praviš sajtove uz pomoć AI alata, čak i bez prethodnog iskustva.</p>
+
+        <div class="meta">
+          <div><small>Kada</small><strong>Nedelja, 6. decembar 2026. u 19h</strong></div>
+          <div><small>Gde</small><strong>Online · Zoom</strong></div>
+        </div>
+
+        <a class="btn" href="#prijava">Prijava je besplatna <span class="arr">→</span></a>
+      </div>
+
+      <div aria-hidden="true"></div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- 2. ŠTA ĆEŠ SAZNATI -->
+<section class="learn" id="program">
+  <div class="wrap">
+    <p class="eyebrow">Šta ćeš saznati?</p>
+    <h2>Ovo je tvoja šansa da napraviš <em class="accent">korak napred.</em></h2>
+
+    <div class="cards">
+      <article class="card">
+        <div class="card-body">
+          <span class="card-index">1</span>
+          <h3>Od ideje do web sajta uz pomoć AI-ja</h3>
+          <p>Kako da uz AI pretvoriš ideju u moderan web sajt i ubrzaš proces dizajniranja.</p>
+        </div>
+        <div class="card-tip"><svg class="tip-shape" viewBox="0 0 400 140" preserveAspectRatio="none" aria-hidden="true"><path d="M0,0 H400 V6 C400,16 395,24 386,31 L248,127 C223,145 177,145 152,127 L14,31 C5,24 0,16 0,6 Z"/></svg><span class="card-logo"><img src="nauci-dizajn-znak.png" alt="Nauči Dizajn znak"></span></div>
+      </article>
+      <article class="card">
+        <div class="card-body">
+          <span class="card-index">2</span>
+          <h3>AI alati koji menjaju način rada</h3>
+          <p>Koje AI alate da koristiš i kako da ih uključiš u svoj svakodnevni proces web dizajna.</p>
+        </div>
+        <div class="card-tip"><svg class="tip-shape" viewBox="0 0 400 140" preserveAspectRatio="none" aria-hidden="true"><path d="M0,0 H400 V6 C400,16 395,24 386,31 L248,127 C223,145 177,145 152,127 L14,31 C5,24 0,16 0,6 Z"/></svg><span class="card-logo"><img src="nauci-dizajn-znak.png" alt="Nauči Dizajn znak"></span></div>
+      </article>
+      <article class="card">
+        <div class="card-body">
+          <span class="card-index">3</span>
+          <h3>Od dizajna do konkretne usluge</h3>
+          <p>Kako da svoje znanje i rad uz AI predstaviš potencijalnim klijentima i ponudiš kao uslugu.</p>
+        </div>
+        <div class="card-tip"><svg class="tip-shape" viewBox="0 0 400 140" preserveAspectRatio="none" aria-hidden="true"><path d="M0,0 H400 V6 C400,16 395,24 386,31 L248,127 C223,145 177,145 152,127 L14,31 C5,24 0,16 0,6 Z"/></svg><span class="card-logo"><img src="nauci-dizajn-znak.png" alt="Nauči Dizajn znak"></span></div>
+      </article>
+      <article class="card dark">
+        <div class="card-body">
+          <span class="card-index">4</span>
+          <h3>Bonus za učesnike</h3>
+          <p>Lista korisnih alata i resursa za web dizajn.</p>
+        </div>
+        <div class="card-tip"><svg class="tip-shape" viewBox="0 0 400 140" preserveAspectRatio="none" aria-hidden="true"><path d="M0,0 H400 V6 C400,16 395,24 386,31 L248,127 C223,145 177,145 152,127 L14,31 C5,24 0,16 0,6 Z"/></svg><span class="card-logo"><img src="nauci-dizajn-znak.png" alt="Nauči Dizajn znak"></span></div>
+      </article>
+      <article class="card dark">
+        <div class="card-body">
+          <span class="card-index">5</span>
+          <h3>Snimak webinara</h3>
+          <p>Dostupan još 48 sati nakon webinara. Pristup samo uz registraciju.</p>
+        </div>
+        <div class="card-tip"><svg class="tip-shape" viewBox="0 0 400 140" preserveAspectRatio="none" aria-hidden="true"><path d="M0,0 H400 V6 C400,16 395,24 386,31 L248,127 C223,145 177,145 152,127 L14,31 C5,24 0,16 0,6 Z"/></svg><span class="card-logo"><img src="nauci-dizajn-znak.png" alt="Nauči Dizajn znak"></span></div>
+      </article>
+    </div>
+
+    <div class="cta-row"><a class="btn" href="#prijava">Prijava je besplatna <span class="arr">→</span></a></div>
+  </div>
+</section>
+
+<!-- 3. ISKUSTVA IZ ZAJEDNICE -->
+<section class="community" id="iskustva">
+  <div class="wrap">
+    <div class="intro">
+      <div>
+        <p class="eyebrow">Iz naše zajednice</p>
+        <h2>Iskustva iz Nauči Dizajn <em class="accent">zajednice</em></h2>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="post-head"><span class="avatar">NJ</span><div><b>Nemanja Jovanović</b><span class="tag">Pobede</span></div></div>
+      <ol class="timeline">
+        <li><small>12. jul</small><span>Moj prvi klijent!</span></li>
+        <li><small>11. avgust</small><span>Drugi klijent</span></li>
+        <li><small>24. avgust</small><span>Treći klijent</span></li>
+      </ol>
+    </div>
+
+    <div class="posts">
+      <article class="post">
+        <div class="post-head"><span class="avatar">FK</span><div><b>Filip Karabasević</b><span class="tag">Pobede</span></div></div>
+        <p class="post-title">Projekat od 700€</p>
+      </article>
+      <article class="post">
+        <div class="post-head"><span class="avatar">GJ</span><div><b>Gordana Jeftić</b><span class="tag">Pobede</span></div></div>
+        <p class="post-title">Već se isplatilo</p>
+      </article>
+      <article class="post">
+        <div class="post-head"><span class="avatar">DŽ</span><div><b>Damjan Živković</b><span class="tag">Pobede</span></div></div>
+        <p class="post-title">Prvi klijent</p>
+      </article>
+      <article class="post">
+        <div class="post-head"><span class="avatar">JS</span><div><b>Justin Strelarac</b><span class="tag">Pobede</span></div></div>
+        <p class="post-title">Moj prvi klijent</p>
+      </article>
+      <article class="post">
+        <div class="post-head"><span class="avatar">AM</span><div><b>Aleksa i Maria</b><span class="tag">Pobede</span></div></div>
+        <p class="post-title">Iskustvo za ponudu demo sajtova</p>
+      </article>
+      <article class="post">
+        <div class="post-head"><span class="avatar">KR</span><div><b>Katarina Rakić</b><span class="tag">Pobede</span></div></div>
+        <p class="post-title">Prvi klijent</p>
+      </article>
+      <article class="post">
+        <div class="post-head"><span class="avatar">MB</span><div><b>Milinka Barnak</b><span class="tag">Pobede</span></div></div>
+        <p class="post-title">Prvi klijent</p>
+      </article>
+      <article class="post">
+        <div class="post-head"><span class="avatar">MS</span><div><b>Martin Sekicki</b><span class="tag">Pobede</span></div></div>
+        <p class="post-title">Prvi klijenat</p>
+      </article>
+      <article class="post">
+        <div class="post-head"><span class="avatar">PR</span><div><b>Petar Ranđelović</b><span class="tag">Pobede</span></div></div>
+        <p class="post-title">Prvi klijent</p>
+      </article>
+      <article class="post">
+        <div class="post-head"><span class="avatar">ŽA</span><div><b>Živko Andrijević</b><span class="tag">Pobede</span></div></div>
+        <p class="post-title">Prvi klijent</p>
+      </article>
+      <article class="post">
+        <div class="post-head"><span class="avatar">MM</span><div><b>Marko Miladinov</b><span class="tag">Pobede</span></div></div>
+        <p class="post-title">Volim ovakve poruke</p>
+      </article>
+      <article class="post">
+        <div class="post-head"><span class="avatar">MS</span><div><b>Milica Stojanović</b><span class="tag">Pobede</span></div></div>
+        <p class="post-title">Prvi klijent</p>
+      </article>
+    </div>
+
+    <p class="source">Naslovi objava iz kategorije „Pobede“ u Nauči Dizajn zajednici.</p>
+
+    <div class="cta-row"><a class="btn" href="#prijava">Prijava je besplatna <span class="arr">→</span></a></div>
+  </div>
+</section>
+
+<!-- 4. NIKOLA -->
+<section class="nikola" id="nikola">
+  <div class="wrap">
+    <div class="top">
+      <p class="eyebrow">Ko sam ja?</p>
+      <span class="chip">Nauči Dizajn</span>
+    </div>
+
+    <div class="nikola-grid">
+      <figure class="bio-photo"><img src="slike/nikola-4.jpg" alt="Nikola Tripković"></figure>
+
+      <div>
+        <p class="role">CEO<br>Nauči Dizajn</p>
+        <div class="bio">
+          <p>Digitalnom kreacijom i video-montažom bavio sam se još sa 15 godina, a sa nepunih 20 počeo sam aktivno da radim kao frilens UI/UX i web dizajner za domaće i strane klijente.</p>
+          <p>U julu 2020. godine pokrenuo sam onlajn školu i zajednicu Nauči Dizajn, sa ciljem da pomognem početnicima na Balkanu da savladaju veštine iz oblasti web dizajna, video-montaže i korišćenja AI alata, bez potrebe za formalnom fakultetskom diplomom.</p>
+          <p class="stat">Kroz moje mentorske programe i kurseve prošlo je <strong>više od 5.000 studenata.</strong></p>
+          <p>Na ovom webinaru podeliću svoje iskustvo i pokazaću kako potencijal AI-ja može da vam otvori nove mogućnosti za rad i zaradu u 2027. godini.</p>
+        </div>
+        <a class="btn" href="#prijava">Prijava je besplatna <span class="arr">→</span></a>
+      </div>
+
+    </div>
+
+    <h2 class="big-name"><span>Nikola</span><span>Tripković</span></h2>
+  </div>
+</section>
+
+<!-- 5. PRIJAVA -->
+<section class="register" id="prijava">
+  <div class="wrap register-grid">
+    <div>
+      <p class="eyebrow">Besplatni Zoom webinar</p>
+      <h2>Rezerviši svoje mesto <em class="accent">besplatno</em></h2>
+      <div class="summary">
+        <div><small>Webinar</small><strong>AI u 2027: Od početnika do prvog klijenta</strong></div>
+        <div><small>Kada</small><strong>Nedelja, 6. decembar 2026. u 19h</strong></div>
+        <div><small>Gde</small><strong>Online · Zoom</strong></div>
+      </div>
+    </div>
+
+    <!-- Forma još nije povezana sa sistemom za prijave. Dodati action/endpoint. -->
+    <form class="form" id="form" novalidate>
+      <h3>Prijava je besplatna</h3>
+      <div class="row">
+        <div class="field">
+          <label for="ime">Ime</label>
+          <input id="ime" name="ime" type="text" autocomplete="given-name" required>
+        </div>
+        <div class="field">
+          <label for="prezime">Prezime</label>
+          <input id="prezime" name="prezime" type="text" autocomplete="family-name" required>
+        </div>
+      </div>
+      <div class="field full">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+      </div>
+      <button class="btn" type="submit">Prijava je besplatna <span class="arr">→</span></button>
+      <p class="privacy"><span class="ph-tag">Placeholder</span> Tekst o obradi ličnih podataka biće dostavljen naknadno.</p>
+      <p class="done" role="status">Prijava je poslata.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Nauči Dizajn</span>
+    <nav>
+      <a href="#">Politika privatnosti</a>
+      <a href="#">Uslovi korišćenja</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+
+  document.getElementById('form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!this.checkValidity()) { this.reportValidity(); return; }
+    this.classList.add('sent');
+  });
+</script>
+</body>
+</html>
