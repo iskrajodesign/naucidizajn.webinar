@@ -164,6 +164,7 @@ em.accent {
   letter-spacing: -0.03em;
   margin: 28px 0 28px;
 }
+.hero h1 .ln { display: block; white-space: nowrap; }
 .hero h1 em.accent { color: var(--lime); font-size: 1.08em; }
 .hero .sub {
   font-size: clamp(20px, 2.1vw, 25px);
@@ -174,7 +175,7 @@ em.accent {
 .hero .lead {
   margin-top: 14px;
   color: var(--on-dark-muted);
-  max-width: 46ch;
+  max-width: 52ch;
 }
 .meta {
   display: flex;
@@ -507,6 +508,7 @@ footer a:hover { color: var(--on-dark); }
   .register-grid { grid-template-columns: 1fr; gap: 48px; }
 }
 @media (max-width: 720px) {
+  .br-desk { display: none; }
   body { font-size: 16px; }
   :root { --gutter: 16px; }
   .strip { font-size: 13px; }
@@ -614,9 +616,9 @@ footer a:hover { color: var(--on-dark); }
     <div class="hero-grid">
       <div>
         <span class="badge">Besplatni Zoom webinar</span>
-        <h1>AI u 2027: Od početnika do <em class="accent">prvog klijenta</em></h1>
+        <h1><span class="ln">AI u 2027:</span> <span class="ln">Od početnika</span> <span class="ln">do <em class="accent">prvog klijenta</em></span></h1>
         <p class="sub">Zanima te dizajn,<br>a želiš da zarađuješ uz&nbsp;AI?</p>
-        <p class="lead">Saznaj kako možeš da počneš da praviš sajtove uz pomoć AI alata, čak i bez prethodnog iskustva.</p>
+        <p class="lead">Saznaj kako možeš da počneš da praviš sajtove<br class="br-desk"> uz pomoć AI alata, čak i bez prethodnog iskustva.</p>
 
         <div class="meta">
           <div><small>Kada</small><strong>Nedelja, 6. decembar 2026. u 19h</strong></div>
@@ -767,7 +769,6 @@ footer a:hover { color: var(--on-dark); }
   <div class="wrap">
     <div class="top">
       <p class="eyebrow">Ko sam ja?</p>
-      <span class="chip">Nauči Dizajn</span>
     </div>
 
     <div class="nikola-grid">
