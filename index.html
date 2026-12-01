@@ -572,11 +572,11 @@ footer a:hover { color: var(--on-dark); }
 }
 /* Predlog 2: svetla pozadina, pa se slika zatamnjuje i utapa kroz vinjetu */
 .p2 .hero-photo img {
-  object-position: 50% 10%;
+  object-position: 50% 32%;
   filter: brightness(1.02) contrast(1.03);
-  -webkit-mask-image: radial-gradient(ellipse 60% 72% at 56% 38%, #000 52%, transparent 100%), linear-gradient(to bottom, transparent 0%, transparent 9%, #000 24%);
+  -webkit-mask-image: radial-gradient(ellipse 60% 72% at 56% 34%, #000 52%, transparent 100%), linear-gradient(to bottom, transparent 0%, transparent 4%, #000 14%);
   -webkit-mask-composite: source-in;
-  mask-image: radial-gradient(ellipse 60% 72% at 56% 38%, #000 52%, transparent 100%), linear-gradient(to bottom, transparent 0%, transparent 9%, #000 24%);
+  mask-image: radial-gradient(ellipse 60% 72% at 56% 34%, #000 52%, transparent 100%), linear-gradient(to bottom, transparent 0%, transparent 4%, #000 14%);
   mask-composite: intersect;
 }
 @media (max-width: 960px) {
