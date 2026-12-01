@@ -573,8 +573,10 @@ footer a:hover { color: var(--on-dark); }
 .p2 .hero-photo img {
   object-position: 50% 10%;
   filter: brightness(1.02) contrast(1.03);
-  -webkit-mask-image: radial-gradient(ellipse 60% 72% at 56% 38%, #000 52%, transparent 100%);
-  mask-image: radial-gradient(ellipse 60% 72% at 56% 38%, #000 52%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 60% 72% at 56% 38%, #000 52%, transparent 100%), linear-gradient(to bottom, transparent 0%, transparent 9%, #000 24%);
+  -webkit-mask-composite: source-in;
+  mask-image: radial-gradient(ellipse 60% 72% at 56% 38%, #000 52%, transparent 100%), linear-gradient(to bottom, transparent 0%, transparent 9%, #000 24%);
+  mask-composite: intersect;
 }
 @media (max-width: 960px) {
   .hero-grid { min-height: 0; padding-top: 0; }
@@ -591,9 +593,9 @@ footer a:hover { color: var(--on-dark); }
     mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 55%, transparent 100%);
   }
   .p2 .hero-photo img {
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 20%, #000 50%, transparent 100%), linear-gradient(to right, transparent 0%, #000 22%, #000 78%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, transparent 10%, #000 30%, #000 50%, transparent 100%), linear-gradient(to right, transparent 0%, #000 22%, #000 78%, transparent 100%);
     -webkit-mask-composite: source-in;
-    mask-image: linear-gradient(to bottom, transparent 0%, #000 20%, #000 50%, transparent 100%), linear-gradient(to right, transparent 0%, #000 22%, #000 78%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, transparent 10%, #000 30%, #000 50%, transparent 100%), linear-gradient(to right, transparent 0%, #000 22%, #000 78%, transparent 100%);
     mask-composite: intersect;
   }
 }
