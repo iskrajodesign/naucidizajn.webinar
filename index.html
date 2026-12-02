@@ -405,7 +405,9 @@ em.accent {
 .lines i:nth-child(5) { width: 82%; }
 .nikola .btn { margin-top: 32px; }
 .bio { max-width: 58ch; }
-.bio p { font-size: 18px; line-height: 1.6; color: #D9D9D4; }
+.bio p { font-size: 18px; line-height: 1.6; color: #D9D9D4; text-wrap: pretty; }
+.nw { white-space: nowrap; }
+.br-mob { display: none; }
 .bio p + p { margin-top: 18px; }
 .bio .stat { color: var(--on-dark); }
 .bio .stat strong { color: var(--lime); font-weight: 600; }
@@ -510,6 +512,9 @@ footer a:hover { color: var(--on-dark); }
 }
 @media (max-width: 720px) {
   .br-desk { display: none; }
+  .br-mob { display: inline; }
+  .bio p { font-size: 16.5px; line-height: 1.65; }
+  .bio p + p { margin-top: 16px; }
   body { font-size: 16px; }
   :root { --gutter: 16px; }
   .strip { font-size: 13px; }
@@ -621,11 +626,11 @@ footer a:hover { color: var(--on-dark); }
       <div>
         <span class="badge">Besplatni Zoom webinar</span>
         <h1><span class="ln">AI u 2027:</span> Konkretan put za početnike&nbsp;- od nule do <em class="accent">prvog klijenta</em></h1>
-        <p class="sub">Zanima te dizajn i želiš da zarađuješ uz&nbsp;AI&nbsp;-<br class="br-desk"> ali bez lutanja i pogrešnih koraka?</p>
-        <p class="lead">Saznaj kako možeš da počneš da praviš sajtove<br class="br-desk"> uz pomoć AI alata, čak i bez prethodnog iskustva.</p>
+        <p class="sub">Zanima te dizajn i&nbsp;želiš da zarađuješ uz&nbsp;AI,<br> ali bez lutanja i&nbsp;pogrešnih koraka?</p>
+        <p class="lead">Saznaj kako možeš da počneš da praviš sajtove<br> uz pomoć AI alata,<br class="br-mob"> čak i&nbsp;bez prethodnog iskustva.</p>
 
         <div class="meta">
-          <div><small>Kada</small><strong>Nedelja, 6. decembar 2026. od 19 do 20 h</strong></div>
+          <div><small>Kada</small><strong>Nedelja, 6. decembar 2026.<br class="br-mob"> od 19 do 20 h</strong></div>
           <div><small>Gde</small><strong>Online · Zoom</strong></div>
         </div>
 
@@ -781,10 +786,10 @@ footer a:hover { color: var(--on-dark); }
       <div>
         <p class="role">CEO<br>Nauči Dizajn</p>
         <div class="bio">
-          <p>Digitalnom kreacijom i video-montažom bavio sam se još sa 15 godina, a sa nepunih 20 počeo sam aktivno da radim kao frilens UI/UX i web dizajner za domaće i strane klijente.</p>
-          <p>U julu 2020. godine pokrenuo sam onlajn školu i zajednicu Nauči Dizajn, sa ciljem da pomognem početnicima na Balkanu da savladaju veštine iz oblasti web dizajna, video-montaže i korišćenja AI alata, bez potrebe za formalnom fakultetskom diplomom.</p>
-          <p class="stat">Kroz moje mentorske programe i kurseve prošlo je <strong>više od 5.000 studenata.</strong></p>
-          <p>Na ovom webinaru podeliću svoje iskustvo i pokazaću kako potencijal AI-ja može da vam otvori nove mogućnosti za rad i zaradu u 2027. godini.</p>
+          <p>Digitalnom kreacijom i&nbsp;<span class="nw">video-montažom</span> bavio sam se još sa 15 godina, a&nbsp;sa nepunih 20 počeo sam aktivno da radim kao frilens UI/UX i&nbsp;web dizajner za domaće i&nbsp;strane klijente.</p>
+          <p>U julu 2020. godine pokrenuo sam onlajn školu i&nbsp;zajednicu Nauči Dizajn, sa ciljem da pomognem početnicima na Balkanu da savladaju veštine iz oblasti web dizajna, <span class="nw">video-montaže</span> i&nbsp;korišćenja AI alata, bez potrebe za formalnom fakultetskom diplomom.</p>
+          <p class="stat">Kroz moje mentorske programe i&nbsp;kurseve prošlo je <strong>više od 5.000 studenata.</strong></p>
+          <p>Na ovom webinaru podeliću svoje iskustvo i&nbsp;pokazaću kako potencijal AI-ja može da vam otvori nove mogućnosti za rad i&nbsp;zaradu u&nbsp;2027. godini.</p>
         </div>
         <a class="btn" href="#prijava">Prijava je besplatna <span class="arr">→</span></a>
       </div>
@@ -802,8 +807,8 @@ footer a:hover { color: var(--on-dark); }
       <p class="eyebrow">Besplatni Zoom webinar</p>
       <h2>Rezerviši svoje mesto <em class="accent">besplatno</em></h2>
       <div class="summary">
-        <div><small>Webinar</small><strong>AI u 2027: Od početnika do prvog klijenta</strong></div>
-        <div><small>Kada</small><strong>Nedelja, 6. decembar 2026. od 19 do 20 h</strong></div>
+        <div><small>Webinar</small><strong>AI u 2027: Od početnika do<br class="br-mob"> prvog klijenta</strong></div>
+        <div><small>Kada</small><strong>Nedelja, 6. decembar 2026.<br class="br-mob"> od 19 do 20 h</strong></div>
         <div><small>Gde</small><strong>Online · Zoom</strong></div>
       </div>
     </div>
