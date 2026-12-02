@@ -436,6 +436,143 @@ em.accent {
     radial-gradient(ellipse 70% 65% at 50% 40%, rgba(14,14,14,0) 55%, rgba(14,14,14,.35) 100%);
 }
 
+.feature { grid-template-columns: 220px 180px 1fr !important; }
+.feat-stat { font-size: 15px; color: var(--on-dark-muted); line-height: 1.3; }
+.feat-stat b { display: block; font-size: 26px; color: var(--lime); font-weight: 700; letter-spacing: -0.01em; }
+.wins {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1fr;
+  gap: 16px;
+  margin-top: 16px;
+}
+.win { border-radius: 14px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; min-height: 230px; }
+.win-who { font-size: 14px; font-weight: 600; }
+.win-big { font-family: var(--display); font-weight: 900; font-stretch: 82%; font-variation-settings: "wdth" 82; font-size: 104px; line-height: .85; letter-spacing: -0.03em; }
+.win-cap { font-size: 15px; opacity: .8; }
+.win-money { background: var(--green); color: var(--on-dark); }
+.win-money .win-big { color: var(--lime); margin-top: 10px; }
+.win-money > div:first-child .win-cap { margin-top: 12px; }
+.money-2 { border-top: 1px solid #3B5A4F; padding-top: 18px; display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 2px 16px; }
+.money-2 .win-cap { grid-column: 1 / -1; }
+.money-2-num { font-family: var(--display); font-weight: 800; font-size: 36px; color: var(--lime); line-height: 1; grid-row: 1; grid-column: 2; }
+.win-quote { background: var(--paper); border: 1px solid var(--line); }
+.win-quote .win-q { font-family: var(--serif); font-style: italic; font-size: 34px; line-height: 1.1; text-wrap: balance; }
+.win-quote .win-who { color: var(--muted); }
+.win-green { background: var(--green); border-color: var(--green); color: var(--on-dark); }
+.win-green .win-q { color: var(--lime); }
+.win-green .win-who { color: #C9D6D0; }
+.win-split { justify-content: flex-start; gap: 0; }
+.win-split > div { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 10px; padding-bottom: 18px; }
+.win-split > div + div { border-top: 1px solid #3B5A4F; padding-top: 18px; padding-bottom: 0; }
+.win-split .win-q { font-size: 30px; }
+.wins > .win-split:first-child .win-q { font-size: 40px; }
+@media (max-width: 600px) { .wins > .win-split:first-child .win-q, .win-split .win-q { font-size: 28px; } }
+.win-lime { background: var(--lime); border-color: var(--lime); }
+.win-lime .win-who { color: #3D4A00; }
+.win-mentor { grid-column: 1 / -1; background: var(--paper); border: 1px solid var(--line); text-align: center; align-items: center; padding: 48px 32px; gap: 20px; }
+.win-mentor .win-q { font-family: var(--serif); font-style: italic; font-size: 34px; line-height: 1.2; max-width: 30ch; text-wrap: balance; }
+.win-mentor .win-who { font-size: 15px; }
+.win-nikola { justify-content: flex-start; gap: 16px; }
+.win-nikola .win-q { font-size: 21px; line-height: 1.3; }
+.win-nikola .win-who { margin-top: auto; }
+.win-nikola .mentor-tag { align-self: flex-start; }
+.mentor-tag { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; background: var(--ink); color: var(--lime); padding: 6px 12px; border-radius: 999px; }
+.win-wall { grid-column: span 2; background: var(--ink); color: var(--on-dark); }
+.wall-head { display: flex; align-items: baseline; gap: 20px; flex-wrap: wrap; }
+.wall-title { font-family: var(--serif); font-style: italic; font-size: 56px; line-height: 1; color: var(--lime); }
+.wall-head .win-big { color: var(--lime); }
+.wall-txt { font-size: 19px; line-height: 1.3; padding-bottom: 6px; color: var(--on-dark-muted); }
+.wall-txt b { color: var(--on-dark); font-weight: 600; }
+.wall-names { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.wall-names li { font-size: 14px; font-weight: 500; padding: 7px 12px; border: 1px solid #3A3A3A; border-radius: 999px; }
+@media (max-width: 960px) {
+  .feature { grid-template-columns: 1fr !important; }
+  .wins { grid-template-columns: 1fr 1fr; }
+  .win-money { grid-column: span 2; }
+}
+@media (max-width: 600px) {
+  .wins { grid-template-columns: 1fr; }
+  .win-money, .win-wall, .win-mentor { grid-column: auto; }
+  .win-mentor { padding: 32px 22px; }
+  .win-mentor .win-q { font-size: 25px; }
+  .win { min-height: 0; padding: 22px; gap: 20px; }
+  .win-big { font-size: 84px; }
+  .win-quote .win-q { font-size: 28px; }
+  .wall-head { flex-direction: column; align-items: flex-start; gap: 8px; }
+}
+/* ---------- Gift ---------- */
+.gift { background: var(--lime); color: var(--ink); padding: 104px 0; overflow: hidden; }
+.gift-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center; }
+.gift .eyebrow { color: #3D4A00; }
+.gift h2 {
+  font-size: clamp(34px, 4.4vw, 56px);
+  line-height: 1.06;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  margin-top: 20px;
+  text-wrap: balance;
+}
+.gift h2 em.accent { font-size: 1.08em; }
+.gift .gift-lead { margin-top: 20px; font-size: 19px; line-height: 1.5; max-width: 38ch; color: #26300A; }
+.gift .btn { background: var(--ink); color: var(--lime); margin-top: 32px; }
+.gift .btn:hover { background: #000; }
+.box-wrap { display: flex; flex-direction: column; align-items: center; gap: 20px; padding-top: 90px; }
+.box {
+  position: relative;
+  width: min(340px, 78vw);
+  aspect-ratio: 1 / 1.02;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+}
+.box { font-family: var(--sans); color: var(--ink); }
+.box:focus-visible { outline: 2px solid var(--ink); outline-offset: 8px; border-radius: 8px; }
+.box-body, .box-lid { position: absolute; left: 0; right: 0; background: var(--ink); }
+.box-body { bottom: 0; height: 64%; border-radius: 6px; }
+.box-lid {
+  top: 18%; height: 20%; left: -5%; right: -5%;
+  border-radius: 6px;
+  transform-origin: 8% 100%;
+  transition: transform .6s cubic-bezier(.3,1.4,.5,1);
+  z-index: 3;
+}
+.box-body::before, .box-lid::before {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 16%;
+  transform: translateX(-50%); background: var(--cream);
+}
+.box-bow {
+  position: absolute; left: 50%; top: -46%; transform: translateX(-50%);
+  width: 34%; aspect-ratio: 1; border-radius: 50%;
+  background: var(--cream); display: grid; place-items: center;
+}
+.box-bow img { width: 52%; }
+.box-card {
+  position: absolute; left: 12%; right: 12%; bottom: 30%;
+  background: var(--cream); color: var(--ink);
+  border-radius: 10px; padding: 18px 16px; text-align: center;
+  transform: translateY(40%); opacity: 0;
+  transition: transform .6s .15s cubic-bezier(.3,1.4,.5,1), opacity .3s .15s;
+  z-index: 2;
+}
+.box-card b { text-wrap: balance; display: block; font-size: 22px; line-height: 1.15 !important; font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
+.box-card span { display: block; margin-top: 6px; font-size: 16px; line-height: 1.35; color: var(--muted); }
+.box.open .box-lid { transform: translate(-4%, -150%) rotate(-10deg); }
+.box.open .box-card { transform: translateY(-70%); opacity: 1; z-index: 4; }
+.box-hint { font-size: 14px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+@media (prefers-reduced-motion: reduce) {
+  .box-lid, .box-card { transition: none; }
+}
+@media (max-width: 960px) {
+  .gift-grid { grid-template-columns: 1fr; gap: 72px; }
+  .box-wrap { padding-top: 40px; }
+}
+@media (max-width: 720px) {
+  .gift { padding: 80px 0 88px; }
+  .gift .btn { width: 100%; justify-content: center; }
+  .gift .gift-lead { font-size: 17px; }
+}
+
 /* ---------- Section 5: register ---------- */
 .register { padding: 110px 0 120px; }
 .register-grid {
@@ -687,8 +824,8 @@ footer a:hover { color: var(--on-dark); }
       <article class="card">
         <div class="card-body">
           <span class="card-index">3</span>
-          <h3>Od dizajna do konkretne usluge</h3>
-          <p>Kako da svoje znanje i rad uz AI predstaviš potencijalnim klijentima i ponudiš kao uslugu.</p>
+          <h3>Od dizajna do konkretne plaćene usluge</h3>
+          <p>Kako da svoje znanje i rad uz AI predstaviš potencijalnim klijentima i zaradiš od toga.</p>
         </div>
         <div class="card-tip"><svg class="tip-shape" viewBox="0 0 400 140" preserveAspectRatio="none" aria-hidden="true"><path d="M0,0 H400 V6 C400,16 395,24 386,31 L248,127 C223,145 177,145 152,127 L14,31 C5,24 0,16 0,6 Z"/></svg><span class="card-logo"><img src="nauci-dizajn-znak.png" alt="Nauči Dizajn znak"></span></div>
       </article>
@@ -727,6 +864,7 @@ footer a:hover { color: var(--on-dark); }
 
     <div class="feature">
       <div class="post-head"><span class="avatar">NJ</span><div><b>Nemanja Jovanović</b><span class="tag">Pobede</span></div></div>
+      <p class="feat-stat"><b>3 klijenta</b> za 43 dana</p>
       <ol class="timeline">
         <li><small>12. jul</small><span>Moj prvi klijent!</span></li>
         <li><small>11. avgust</small><span>Drugi klijent</span></li>
@@ -734,54 +872,42 @@ footer a:hover { color: var(--on-dark); }
       </ol>
     </div>
 
-    <div class="posts">
-      <article class="post">
-        <div class="post-head"><span class="avatar">FK</span><div><b>Filip Karabasević</b><span class="tag">Pobede</span></div></div>
-        <p class="post-title">Projekat od 700€</p>
+    <div class="wins">
+      <article class="win win-quote win-green win-split">
+        <div>
+          <p class="win-q">„Prvi klijent - 1&nbsp;800&nbsp;evra“</p>
+          <p class="win-who">Dragana S.</p>
+        </div>
+        <div>
+          <p class="win-q">„Projekat od 700&nbsp;€“</p>
+          <p class="win-who">Filip Karabasević</p>
+        </div>
       </article>
-      <article class="post">
-        <div class="post-head"><span class="avatar">GJ</span><div><b>Gordana Jeftić</b><span class="tag">Pobede</span></div></div>
-        <p class="post-title">Već se isplatilo</p>
+      <article class="win win-quote win-lime win-nikola">
+        <p class="mentor-tag">Mentor</p>
+        <p class="win-q">„Mnogo ste napredovali. Od samih komentara podrške, već ste došli do toga da jednom početniku kažete zaista korisne stvari, dosta onoga na šta bih i ja skrenuo pažnju.“</p>
+        <p class="win-who">Nikola Tripković</p>
       </article>
-      <article class="post">
-        <div class="post-head"><span class="avatar">DŽ</span><div><b>Damjan Živković</b><span class="tag">Pobede</span></div></div>
-        <p class="post-title">Prvi klijent</p>
+      <article class="win win-quote">
+        <p class="win-q">„Pre 4 godine naplatio sam sajt 200&nbsp;€. Danas ne počinjem ispod 1.500&nbsp;€.“</p>
+        <p class="win-who">Danijel S.</p>
       </article>
-      <article class="post">
-        <div class="post-head"><span class="avatar">JS</span><div><b>Justin Strelarac</b><span class="tag">Pobede</span></div></div>
-        <p class="post-title">Moj prvi klijent</p>
+      <article class="win win-wall">
+        <div class="wall-head">
+          <p class="wall-title">„Prvi klijent“</p>
+          <p class="wall-txt">Isti naslov, različite priče.</p>
+        </div>
+        <ul class="wall-names"><li>Damjan Živković</li><li>Justin Strelarac</li><li>Katarina Rakić</li><li>Milinka Barnak</li><li>Martin Sekicki</li><li>Petar Ranđelović</li><li>Živko Andrijević</li><li>Milica Stojanović</li></ul>
       </article>
-      <article class="post">
-        <div class="post-head"><span class="avatar">AM</span><div><b>Aleksa i Maria</b><span class="tag">Pobede</span></div></div>
-        <p class="post-title">Iskustvo za ponudu demo sajtova</p>
-      </article>
-      <article class="post">
-        <div class="post-head"><span class="avatar">KR</span><div><b>Katarina Rakić</b><span class="tag">Pobede</span></div></div>
-        <p class="post-title">Prvi klijent</p>
-      </article>
-      <article class="post">
-        <div class="post-head"><span class="avatar">MB</span><div><b>Milinka Barnak</b><span class="tag">Pobede</span></div></div>
-        <p class="post-title">Prvi klijent</p>
-      </article>
-      <article class="post">
-        <div class="post-head"><span class="avatar">MS</span><div><b>Martin Sekicki</b><span class="tag">Pobede</span></div></div>
-        <p class="post-title">Prvi klijenat</p>
-      </article>
-      <article class="post">
-        <div class="post-head"><span class="avatar">PR</span><div><b>Petar Ranđelović</b><span class="tag">Pobede</span></div></div>
-        <p class="post-title">Prvi klijent</p>
-      </article>
-      <article class="post">
-        <div class="post-head"><span class="avatar">ŽA</span><div><b>Živko Andrijević</b><span class="tag">Pobede</span></div></div>
-        <p class="post-title">Prvi klijent</p>
-      </article>
-      <article class="post">
-        <div class="post-head"><span class="avatar">MM</span><div><b>Marko Miladinov</b><span class="tag">Pobede</span></div></div>
-        <p class="post-title">Volim ovakve poruke</p>
-      </article>
-      <article class="post">
-        <div class="post-head"><span class="avatar">MS</span><div><b>Milica Stojanović</b><span class="tag">Pobede</span></div></div>
-        <p class="post-title">Prvi klijent</p>
+      <article class="win win-quote win-green win-split">
+        <div>
+          <p class="win-q">„Već se isplatilo“</p>
+          <p class="win-who">Gordana Jeftić</p>
+        </div>
+        <div>
+          <p class="win-q">„Druga pobeda, sajt od 750&nbsp;€“</p>
+          <p class="win-who">Nikola S.</p>
+        </div>
       </article>
     </div>
 
@@ -815,6 +941,25 @@ footer a:hover { color: var(--on-dark); }
     </div>
 
     <h2 class="big-name"><span>Nikola</span><span>Tripković</span></h2>
+  </div>
+</section>
+
+<!-- POKLON -->
+<section class="gift" id="poklon">
+  <div class="wrap gift-grid">
+    <div>
+      <p class="eyebrow">Iznenađenje</p>
+      <h2>Novogodišnji <em class="accent">poklon</em></h2>
+      <a class="btn" href="#prijava">Prijava je besplatna <span class="arr">→</span></a>
+    </div>
+    <div class="box-wrap">
+      <button class="box" id="giftBox" type="button" aria-expanded="false" aria-label="Otvori poklon">
+        <span class="box-card" aria-live="polite"><b>Prijavi se i ostani do kraja</b><span>za vrednu nagradu.</span></span>
+        <span class="box-lid"><span class="box-bow"><img src="nauci-dizajn-znak.png" alt=""></span></span>
+        <span class="box-body"></span>
+      </button>
+      <p class="box-hint" id="giftHint">Klikni na poklon</p>
+    </div>
   </div>
 </section>
 
@@ -869,6 +1014,16 @@ footer a:hover { color: var(--on-dark); }
 </footer>
 
 <script>
+  (function () {
+    var b = document.getElementById('giftBox'), h = document.getElementById('giftHint');
+    b.addEventListener('click', function () {
+      var o = b.classList.toggle('open');
+      b.setAttribute('aria-expanded', o);
+      b.setAttribute('aria-label', o ? 'Zatvori poklon' : 'Otvori poklon');
+      h.textContent = o ? 'Vidimo se na webinaru' : 'Klikni na poklon';
+    });
+  })();
+
 
   document.getElementById('form').addEventListener('submit', function (e) {
     e.preventDefault();
